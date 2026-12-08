@@ -1,0 +1,15 @@
+{
+  "name": "내 계좌",
+  "short_name": "내 계좌",
+  "description": "증권 계좌 잔고 조회 (조회 전용)",
+  "id": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F4F7",
+  "theme_color": "#F2F4F7",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
