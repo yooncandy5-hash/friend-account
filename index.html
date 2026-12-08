@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F2F4F7">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="build" content="2026-12-08f">
+<meta name="build" content="2026-12-09a">
 <title>내 계좌</title>
 <!-- 홈 화면에 추가하면 주소창 없이 앱처럼 열림 -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -535,7 +535,10 @@ function periodRows() {
   const last = new Date(h[h.length - 1][0] + 'T00:00:00');
   let start = '';
   if (spec === 'ytd') start = last.getFullYear() + '-01-01';
-  else if (spec) { const s = new Date(last); s.setDate(s.getDate() - spec); start = s.toISOString().slice(0, 10); }
+  else if (spec) { // toISOString()은 UTC라 한국 시간 자정이 전날로 바뀜 → 기기 날짜로 만든다
+    const s = new Date(last); s.setDate(s.getDate() - spec);
+    start = `${s.getFullYear()}-${String(s.getMonth() + 1).padStart(2, '0')}-${String(s.getDate()).padStart(2, '0')}`;
+  }
   // 기간 시작 직전 날을 기준점으로 포함
   let i = h.findIndex(r => r[0] >= start);
   if (i > 0) i -= 1; if (i < 0) i = 0;
